@@ -11,9 +11,8 @@ class PredictPipeline:
 
     def predict(self,features):
         try:
-            PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            model_path=os.path.join(PROJECT_ROOT, "artifacts","model.pkl")
-            preprocessor_path=os.path.join(PROJECT_ROOT, 'artifacts','preprocessor.pkl')
+            model_path=os.path.join("artifacts","model.pkl")
+            preprocessor_path=os.path.join('artifacts','preprocessor.pkl')
             print("Before Loading")
             model=load_object(file_path=model_path)
             preprocessor=load_object(file_path=preprocessor_path)

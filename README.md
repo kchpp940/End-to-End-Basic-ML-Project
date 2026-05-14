@@ -15,3 +15,20 @@ Monitoring/Alerting:
 • Unit test coverage for all modules. 
 • GitHub Actions test logs + Docker layer caching + ML pipeline logging. 
 • Ready for Prometheus/Grafana integration for runtime monitoring.
+
+## 安装与运行
+
+### 1. 安装依赖
+```bash
+pip install -r requirements.txt
+```
+
+### 2. 训练模型
+```bash
+python src/components/data_ingestion.py
+```
+
+### 3. 启动 Flask 应用
+```bash
+python app.py
+```
