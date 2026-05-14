@@ -1,7 +1,6 @@
 from flask import Flask,request,render_template
 import numpy as np
 import pandas as pd
-import os
 
 from sklearn.preprocessing import StandardScaler
 from src.Pipelines.predict_pipeline import CustomData,PredictPipeline
@@ -43,6 +42,5 @@ def predict_datapoint():
     
 
 if __name__=="__main__":
-    port = int(os.environ.get('PORT', 5000))
-    app.run(host="0.0.0.0", port=port, debug=True)        
+    app.run(host="0.0.0.0",debug=True)        
 
