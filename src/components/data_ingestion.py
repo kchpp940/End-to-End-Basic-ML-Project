@@ -12,11 +12,18 @@ from src.components.data_transformation import DataTransformationConfig
 
 from src.components.model_trainer import ModelTrainerConfig
 from src.components.model_trainer import ModelTrainer
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 @dataclass
 class DataIngestionConfig:
-    train_data_path: str=os.path.join('artifacts',"train.csv")
-    test_data_path: str=os.path.join('artifacts',"test.csv")
-    raw_data_path: str=os.path.join('artifacts',"data.csv")
+    train_data_path: str=os.path.join(PROJECT_ROOT, 'artifacts',"train.csv")
+    test_data_path: str=os.path.join(PROJECT_ROOT, 'artifacts',"test.csv")
+    raw_data_path: str=os.path.join(PROJECT_ROOT, 'artifacts',"data.csv")
+    source_data_path: str=os.environ.get(
+        'STUDENT_DATA_PATH',
+        os.path.join(PROJECT_ROOT, 'data', 'stud.csv')
+    )
 
 class DataIngestion:
     def __init__(self):
@@ -25,7 +32,7 @@ class DataIngestion:
     def initiate_data_ingestion(self):
         logging.info("Entered the data ingestion method or component")
         try:
-            df=pd.read_csv('E:\Personal Projects\End-to-End-Basic-ML-Project\data\stud.csv')
+            df=pd.read_csv(self.ingestion_config.source_data_path)
             logging.info('Read the dataset as dataframe')
 
             os.makedirs(os.path.dirname(self.ingestion_config.train_data_path),exist_ok=True)
