@@ -1,19 +1,22 @@
 from flask import Flask,request,render_template
 import numpy as np
 import pandas as pd
+import os
 
 from sklearn.preprocessing import StandardScaler
 from src.Pipelines.predict_pipeline import CustomData,PredictPipeline
+from src.utils import load_training_summary
 
 application=Flask(__name__)
 
 app=application
 
-## Route for a home page
+TRAINING_SUMMARY_PATH = os.path.join("artifacts", "training_summary.json")
 
 @app.route('/')
 def index():
-    return render_template('index.html') 
+    training_summary = load_training_summary(TRAINING_SUMMARY_PATH)
+    return render_template('index.html', training_summary=training_summary) 
 
 @app.route('/predictdata',methods=['GET','POST'])
 def predict_datapoint():

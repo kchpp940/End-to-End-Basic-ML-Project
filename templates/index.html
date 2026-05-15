@@ -1,1 +1,33 @@
 <h1>Welcome to the home page</h1>
+
+{% if training_summary %}
+<div style="margin-top: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9;">
+    <h2>最近一次训练结果</h2>
+    <p><strong>训练时间：</strong>{{ training_summary.training_time }}</p>
+    <p><strong>数据集规模：</strong>{{ training_summary.dataset_size }} 条记录</p>
+    <p><strong>训练/测试切分：</strong>{{ training_summary.train_test_split_ratio }}（训练集 {{ training_summary.train_size }} 条，测试集 {{ training_summary.test_size }} 条）</p>
+    <p><strong>最佳模型：</strong>{{ training_summary.best_model_name }}（R² 分数：{{ "%.4f"|format(training_summary.best_model_score) }}）</p>
+    
+    {% if training_summary.best_model_params %}
+    <p><strong>最佳参数：</strong>
+    {% for key, value in training_summary.best_model_params.items() %}
+        {{ key }}={{ value }}{% if not loop.last %}, {% endif %}
+    {% endfor %}
+    </p>
+    {% endif %}
+    
+    <h3>所有候选模型分数：</h3>
+    <ul>
+    {% for model_name, score in training_summary.model_scores.items() %}
+        <li>{{ model_name }}：{{ "%.4f"|format(score) }}{% if model_name == training_summary.best_model_name %}（最佳）{% endif %}</li>
+    {% endfor %}
+    </ul>
+    
+    <h3>产物路径：</h3>
+    <ul>
+    {% for label, path in training_summary.artifact_paths.items() %}
+        <li>{{ label }}：{{ path }}</li>
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
