@@ -1,8 +1,8 @@
 import sys
+import os
 import pandas as pd
 from src.exceptions import CustomException
 from src.utils import load_object
-from src.config import artifact_paths
 
 
 class PredictPipeline:
@@ -11,8 +11,8 @@ class PredictPipeline:
 
     def predict(self,features):
         try:
-            model_path = artifact_paths.MODEL
-            preprocessor_path = artifact_paths.PREPROCESSOR
+            model_path=os.path.join("artifacts","model.pkl")
+            preprocessor_path=os.path.join('artifacts','preprocessor.pkl')
             print("Before Loading")
             model=load_object(file_path=model_path)
             preprocessor=load_object(file_path=preprocessor_path)

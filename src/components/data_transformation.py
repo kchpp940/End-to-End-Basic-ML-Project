@@ -10,13 +10,13 @@ from sklearn.preprocessing import OneHotEncoder,StandardScaler
 
 from src.exceptions import CustomException
 from src.logger import logging
+import os
 
 from src.utils import save_object
-from src.config import artifact_paths
 
 @dataclass
 class DataTransformationConfig:
-    preprocessor_obj_file_path: str = artifact_paths.PREPROCESSOR
+    preprocessor_obj_file_path=os.path.join('artifacts',"proprocessor.pkl")
 
 class DataTransformation:
     def __init__(self):
@@ -108,7 +108,6 @@ class DataTransformation:
 
             logging.info(f"Saved preprocessing object.")
 
-            artifact_paths.ensure_parent(self.data_transformation_config.preprocessor_obj_file_path)
             save_object(
 
                 file_path=self.data_transformation_config.preprocessor_obj_file_path,

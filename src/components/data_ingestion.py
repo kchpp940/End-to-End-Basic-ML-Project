@@ -1,19 +1,22 @@
+import os
 import sys
 from src.exceptions import CustomException
 from src.logger import logging
 import pandas as pd
 
 from sklearn.model_selection import train_test_split
+from dataclasses import dataclass
 
 from src.components.data_transformation import DataTransformation
+from src.components.data_transformation import DataTransformationConfig
+
+from src.components.model_trainer import ModelTrainerConfig
 from src.components.model_trainer import ModelTrainer
-from src.config import artifact_paths
-
-
+@dataclass
 class DataIngestionConfig:
-    train_data_path: str = artifact_paths.TRAIN_DATA
-    test_data_path: str = artifact_paths.TEST_DATA
-    raw_data_path: str = artifact_paths.RAW_DATA_COPY
+    train_data_path: str=os.path.join('artifacts',"train.csv")
+    test_data_path: str=os.path.join('artifacts',"test.csv")
+    raw_data_path: str=os.path.join('artifacts',"data.csv")
 
 class DataIngestion:
     def __init__(self):
@@ -22,10 +25,10 @@ class DataIngestion:
     def initiate_data_ingestion(self):
         logging.info("Entered the data ingestion method or component")
         try:
-            df=pd.read_csv(artifact_paths.RAW_DATA_SOURCE)
+            df=pd.read_csv('E:\Personal Projects\End-to-End-Basic-ML-Project\data\stud.csv')
             logging.info('Read the dataset as dataframe')
 
-            artifact_paths.ensure_parent(self.ingestion_config.raw_data_path)
+            os.makedirs(os.path.dirname(self.ingestion_config.train_data_path),exist_ok=True)
 
             df.to_csv(self.ingestion_config.raw_data_path,index=False,header=True)
 
