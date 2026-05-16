@@ -23,10 +23,5 @@ version='0.0.1',
 author='Sanika Salunke',
 author_email='sanikasalunke14062001@gmail.com',
 packages=find_packages(),
-install_requires=get_requirements('requirements.txt'),
-entry_points={
-    'console_scripts': [
-        'mlcli=src.cli:main',
-    ],
-}
+install_requires=get_requirements('requirements.txt')
 )

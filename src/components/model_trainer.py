@@ -4,7 +4,6 @@
 
 import os
 import sys
-from dataclasses import dataclass
 
 from catboost import CatBoostRegressor
 from sklearn.ensemble import (
@@ -22,14 +21,12 @@ from src.exceptions import CustomException
 from src.logger import logging
 
 from src.utils import save_object,evaluate_models
+from src.config import settings
 
-@dataclass
-class ModelTrainerConfig:
-    trained_model_file_path=os.path.join("artifacts","model.pkl")
 
 class ModelTrainer:
     def __init__(self):
-        self.model_trainer_config=ModelTrainerConfig()
+        settings.ensure_dirs()
 
 
     def initiate_model_trainer(self,train_array,test_array):
@@ -106,7 +103,7 @@ class ModelTrainer:
             logging.info(f"Best found model on both training and testing dataset")
 
             save_object(
-                file_path=self.model_trainer_config.trained_model_file_path,
+                file_path=str(settings.model_path),
                 obj=best_model
             )
 

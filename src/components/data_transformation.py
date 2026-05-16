@@ -1,5 +1,4 @@
 import sys
-from dataclasses import dataclass
 
 import numpy as np 
 import pandas as pd
@@ -13,14 +12,12 @@ from src.logger import logging
 import os
 
 from src.utils import save_object
+from src.config import settings
 
-@dataclass
-class DataTransformationConfig:
-    preprocessor_obj_file_path=os.path.join('artifacts',"proprocessor.pkl")
 
 class DataTransformation:
     def __init__(self):
-        self.data_transformation_config=DataTransformationConfig()
+        settings.ensure_dirs()
 
     def get_data_transformer_object(self):
         '''
@@ -110,7 +107,7 @@ class DataTransformation:
 
             save_object(
 
-                file_path=self.data_transformation_config.preprocessor_obj_file_path,
+                file_path=str(settings.preprocessor_path),
                 obj=preprocessing_obj
 
             )
@@ -118,7 +115,7 @@ class DataTransformation:
             return (
                 train_arr,
                 test_arr,
-                self.data_transformation_config.preprocessor_obj_file_path,
+                str(settings.preprocessor_path),
             )
         except Exception as e:
             raise CustomException(e,sys)

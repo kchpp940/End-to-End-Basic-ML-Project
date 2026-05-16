@@ -4,6 +4,9 @@ import pandas as pd
 
 from sklearn.preprocessing import StandardScaler
 from src.Pipelines.predict_pipeline import CustomData,PredictPipeline
+from src.config import settings
+
+settings.ensure_dirs()
 
 application=Flask(__name__)
 
@@ -42,5 +45,5 @@ def predict_datapoint():
     
 
 if __name__=="__main__":
-    app.run(host="0.0.0.0",debug=True)        
+    app.run(host=settings.FLASK_HOST, port=settings.FLASK_PORT, debug=settings.FLASK_DEBUG)        
 
