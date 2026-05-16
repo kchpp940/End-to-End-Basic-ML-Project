@@ -1,6 +1,5 @@
 {
-  "status": "completed",
-  "score": 0.8804332983749565,
-  "timestamp": "2026-05-16 02:58:09",
-  "error": null
+  "r2_score": 0.8804332983749565,
+  "preprocessor_path": "artifacts/preprocessor.pkl",
+  "model_path": "artifacts/model.pkl"
 }
