@@ -104,8 +104,14 @@
             <input class="btn btn-primary" type="submit" value="Predict your Maths Score" required />
         </div>
     </form>
-    <h2>
-       THE  prediction is {{results}}
+    {% if error %}
+    <h2 style="color: red;">
+       Error: {{error}}
     </h2>
+    {% elif results %}
+    <h2>
+       THE prediction is {{results}}
+    </h2>
+    {% endif %}
    <body>
 </html>
