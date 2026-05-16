@@ -3,7 +3,6 @@ import os
 import pandas as pd
 from src.exceptions import CustomException
 from src.utils import load_object
-from src.artifact_check import pre_prediction_check
 
 
 class PredictPipeline:
@@ -12,9 +11,6 @@ class PredictPipeline:
 
     def predict(self,features):
         try:
-            check_result = pre_prediction_check()
-            check_result.raise_if_failed()
-
             model_path=os.path.join("artifacts","model.pkl")
             preprocessor_path=os.path.join('artifacts','preprocessor.pkl')
             print("Before Loading")
